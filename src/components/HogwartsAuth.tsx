@@ -316,12 +316,12 @@ export default function HogwartsAuth({ onAuthSuccess }: HogwartsAuthProps) {
 
                         <div className="flex items-center gap-1.5">
                           <code className="bg-stone-900 border border-stone-800 rounded px-2 py-1 text-[10px] text-amber-200/90 font-mono grow break-all select-all">
-                            chamber-of-secrets.ai.studio
+                            jouranlapp2.netlify.app
                           </code>
                           <button
                             type="button"
                             onClick={() => {
-                              navigator.clipboard.writeText("chamber-of-secrets.ai.studio");
+                              navigator.clipboard.writeText("jouranlapp2.netlify.app");
                               setCopied(true);
                               setTimeout(() => setCopied(false), 2000);
                             }}
@@ -569,12 +569,12 @@ export default function HogwartsAuth({ onAuthSuccess }: HogwartsAuthProps) {
 
                         <div className="flex items-center gap-1.5">
                           <code className="bg-stone-900 border border-stone-800 rounded px-2 py-0.5 text-[10px] text-amber-200/90 font-mono grow break-all select-all">
-                            chamber-of-secrets.ai.studio
+                            jouranlapp2.netlify.app
                           </code>
                           <button
                             type="button"
                             onClick={() => {
-                              navigator.clipboard.writeText("chamber-of-secrets.ai.studio");
+                              navigator.clipboard.writeText("jouranlapp2.netlify.app");
                               setCopied(true);
                               setTimeout(() => setCopied(false), 2000);
                             }}
