@@ -152,19 +152,8 @@ export default function Journal({
   // Current Entry Output (after incanting)
   const [currentResponse, setCurrentResponse] = useState<DiaryEntry | null>(null);
 
-  // Cleared timestamp for starting fresh pages in continuous chat
-  const [clearedBeforeTimestamp, setClearedBeforeTimestamp] = useState<number>(() => {
-    try {
-      const saved = localStorage.getItem("magical_diary_cleared_timestamp");
-      return saved ? parseInt(saved, 10) : 0;
-    } catch {
-      return 0;
-    }
-  });
-
-  useEffect(() => {
-    localStorage.setItem("magical_diary_cleared_timestamp", clearedBeforeTimestamp.toString());
-  }, [clearedBeforeTimestamp]);
+  // Cleared timestamp for starting fresh pages in continuous chat (defaults to 0 so entries are always visible)
+  const [clearedBeforeTimestamp, setClearedBeforeTimestamp] = useState<number>(0);
 
   // Lore scroll selection
   const [selectedLoreScroll, setSelectedLoreScroll] = useState<LoreScroll | null>(null);
@@ -655,6 +644,7 @@ export default function Journal({
 
       onAddEntry(newEntry);
       setCurrentResponse(newEntry);
+      setClearedBeforeTimestamp(0);
 
       // On mobile/tablet viewports, automatically flip the page to show Riddle's Answers
       if (mobilePage === "left") {
@@ -708,6 +698,7 @@ export default function Journal({
 
       onAddEntry(fallbackEntry);
       setCurrentResponse(fallbackEntry);
+      setClearedBeforeTimestamp(0);
 
       // On mobile/tablet viewports, automatically flip the page to show Riddle's Answers
       if (mobilePage === "left") {
@@ -996,6 +987,18 @@ export default function Journal({
     );
   }
 
+  // Compute entries to display (guarantees currentResponse is shown immediately)
+  const displayEntries = React.useMemo(() => {
+    let list = [...entries];
+    if (clearedBeforeTimestamp > 0) {
+      list = list.filter((e) => e.timestamp > clearedBeforeTimestamp);
+    }
+    if (currentResponse && !list.some((e) => e.id === currentResponse.id)) {
+      list = [currentResponse, ...list];
+    }
+    return list.reverse();
+  }, [entries, clearedBeforeTimestamp, currentResponse]);
+
   return (
     <div className="relative w-full max-w-7xl lg:max-w-[1260px] h-[580px] sm:h-[680px] md:h-[620px] lg:h-[700px] xl:h-[760px] flex flex-col md:flex-row select-none overflow-hidden">
       {/* Absolute particle layer */}
@@ -1208,6 +1211,33 @@ export default function Journal({
                           >
                             ✕
                           </button>
+                        </div>
+                      )}
+
+                      {/* Tom Riddle Answer Card Banner on Left Page */}
+                      {currentResponse && (
+                        <div className="p-3 bg-red-950/10 border border-red-900/30 rounded-lg space-y-1.5 shadow-sm animate-fade-in">
+                          <div className="flex justify-between items-center text-[10px] uppercase font-mono tracking-wider font-bold text-[#800f0f]">
+                            <span className="flex items-center gap-1.5">
+                              <Sparkles className="w-3.5 h-3.5 text-[#800f0f] animate-spin" />
+                              Tom Riddle's Answer ({currentResponse.reflection})
+                            </span>
+                            <button
+                              onClick={() => {
+                                setMobilePage("right");
+                                handlePageTurn();
+                              }}
+                              className="px-2 py-0.5 bg-[#800f0f] hover:bg-red-900 text-amber-100 rounded text-[9px] font-mono transition-colors uppercase font-bold cursor-pointer"
+                            >
+                              View Memory Chamber →
+                            </button>
+                          </div>
+                          <p
+                            className="text-lg md:text-xl leading-snug text-[#800f0f] font-bold italic whitespace-pre-line"
+                            style={{ fontFamily: "'Tangerine', 'Dancing Script', cursive, serif" }}
+                          >
+                            "{scholarWriting ? scholarTextRevealed : currentResponse.response}"
+                          </p>
                         </div>
                       )}
 
@@ -1617,7 +1647,7 @@ export default function Journal({
               ref={chatScrollContainerRef}
               className="flex-1 min-h-0 overflow-y-auto space-y-6 pr-1 scrollbar-thin flex flex-col justify-start"
             >
-              {[...entries.filter(e => e.timestamp > clearedBeforeTimestamp)].reverse().length === 0 ? (
+              {displayEntries.length === 0 ? (
                 <div className="flex-1 flex flex-col justify-center items-center text-center p-6 my-auto">
                   <motion.p
                     initial={{ opacity: 0 }}
@@ -1629,7 +1659,7 @@ export default function Journal({
                 </div>
               ) : (
                 <div className="space-y-6">
-                  {[...entries.filter(e => e.timestamp > clearedBeforeTimestamp)].reverse().map((entry, index, arr) => {
+                  {displayEntries.map((entry, index, arr) => {
                     const isLatest = index === arr.length - 1;
                     return (
                       <div 

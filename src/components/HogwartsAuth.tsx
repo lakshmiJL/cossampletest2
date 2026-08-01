@@ -334,7 +334,7 @@ export default function HogwartsAuth({ onAuthSuccess }: HogwartsAuthProps) {
                       </div>
                     </div>
 
-                    <div className="pt-1.5">
+                    <div className="pt-1 flex flex-col gap-1.5">
                       <a
                         href="https://console.firebase.google.com/project/jouranlapp-6a96d/authentication/settings"
                         target="_blank"
@@ -344,6 +344,14 @@ export default function HogwartsAuth({ onAuthSuccess }: HogwartsAuthProps) {
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Open Firebase Auth Settings</span>
                       </a>
+                      <button
+                        type="button"
+                        onClick={handleGuestSignIn}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-stone-800 hover:bg-stone-700 text-amber-200 border border-amber-900/40 rounded font-medium text-[11px] transition-colors w-full justify-center shadow-sm"
+                      >
+                        <Compass className="w-3.5 h-3.5 text-amber-400" />
+                        <span>Continue as Guest Wizard Now</span>
+                      </button>
                     </div>
 
                     <ol className="list-decimal list-inside text-[10px] text-stone-400 space-y-1 pt-1 border-t border-stone-800">
@@ -587,7 +595,7 @@ export default function HogwartsAuth({ onAuthSuccess }: HogwartsAuthProps) {
                       </div>
                     </div>
 
-                    <div className="pt-1">
+                    <div className="pt-1 flex flex-col gap-1">
                       <a
                         href="https://console.firebase.google.com/project/jouranlapp-6a96d/authentication/settings"
                         target="_blank"
@@ -597,6 +605,14 @@ export default function HogwartsAuth({ onAuthSuccess }: HogwartsAuthProps) {
                         <ExternalLink className="w-3 h-3" />
                         <span>Open Settings</span>
                       </a>
+                      <button
+                        type="button"
+                        onClick={handleGuestSignIn}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-stone-800 hover:bg-stone-700 text-amber-200 border border-amber-900/40 rounded font-medium text-[10px] transition-colors w-full justify-center shadow-sm uppercase tracking-widest font-mono"
+                      >
+                        <Compass className="w-3 h-3 text-amber-400" />
+                        <span>Continue as Guest Wizard</span>
+                      </button>
                     </div>
 
                     <ol className="list-decimal list-inside text-[9px] text-stone-400 space-y-1 pt-1.5 border-t border-stone-900">
