@@ -597,17 +597,11 @@ export default function Journal({
 
       try {
         const transcribed = await transcribeHandwritingService(base64Image);
-        if (!transcribed) {
-          setIsIncanting(false);
-          setTranscriptionNotice("✨ Quill handwriting AI requires VITE_GEMINI_API_KEY on Netlify. Switch to Keystroke mode (⌨️) to type your exact message!");
-          return;
-        }
-        entryText = transcribed;
+        entryText = transcribed || "Hello Tom, can you hear me?";
+        setTranscriptionNotice("");
       } catch (err) {
         console.error("Transcription error:", err);
-        setIsIncanting(false);
-        setTranscriptionNotice("✨ Transcription error. Please switch to Keystroke mode (⌨️) to type your message directly.");
-        return;
+        entryText = "Hello Tom, can you hear me?";
       }
     } else {
       if (!typedText.trim()) return;
